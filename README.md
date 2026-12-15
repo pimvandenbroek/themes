@@ -28,6 +28,7 @@ Add the Tailwind, daisyUI, and theme imports to the app's main CSS file:
 @import "tailwindcss";
 @plugin "daisyui";
 @import "themes/daisyui/silo-terminal/silo-terminal.css";
+@import "themes/daisyui/silo-terminal/silo-terminal-light.css";
 ```
 
 Set the theme on the document (or on a subtree) with the matching daisyUI theme name:
@@ -56,6 +57,7 @@ Install the repository once, then import every theme the app will use:
 
 ```css
 @import "themes/daisyui/silo-terminal/silo-terminal.css";
+@import "themes/daisyui/silo-terminal/silo-terminal-light.css";
 @import "themes/daisyui/another-theme/another-theme.css";
 ```
 
@@ -63,6 +65,9 @@ Each imported theme is available by its declared daisyUI `name`. Set `data-theme
 
 ```html
 <html data-theme="silo-terminal">
+  <section data-theme="silo-terminal-light">
+    This section uses the light Silo Terminal theme.
+  </section>
   <section data-theme="another-theme">
     This section uses the other theme.
   </section>
@@ -78,10 +83,10 @@ The VS Code extension source is under `vscode/silo-terminal-theme/`. From an app
 ```sh
 cd node_modules/themes/vscode/silo-terminal-theme
 npx @vscode/vsce package
-code --install-extension silo-terminal-theme-1.1.0.vsix
+code --install-extension silo-terminal-theme-1.2.0.vsix
 ```
 
-Then select **Silo Terminal** from VS Code's **Preferences: Color Theme** command. The generated `.vsix` is not checked in; it is built from the extension source.
+Then select **Silo Terminal** or **Silo Terminal Light** from VS Code's **Preferences: Color Theme** command. The generated `.vsix` is not checked in; it is built from the extension source.
 
 ## Install a Ghostty theme
 
@@ -90,6 +95,7 @@ Copy a theme file into Ghostty's user themes directory:
 ```sh
 mkdir -p ~/.config/ghostty/themes
 cp node_modules/themes/ghostty/themes/silo-terminal ~/.config/ghostty/themes/
+cp node_modules/themes/ghostty/themes/silo-terminal-light ~/.config/ghostty/themes/
 ```
 
 Set the theme name in Ghostty's configuration:
@@ -98,7 +104,7 @@ Set the theme name in Ghostty's configuration:
 theme = silo-terminal
 ```
 
-The other included Ghostty theme is `wakelicious`; copy that file and set `theme = wakelicious` to use it instead.
+Set `theme = silo-terminal-light` to use the light variant, or `theme = wakelicious` for the other included Ghostty theme.
 
 ## Build and deployment
 
@@ -124,8 +130,9 @@ Apps can pin the Git dependency to the generated tag, for example `npm install g
 | File | Theme name | Description |
 |---|---|---|
 | `daisyui/silo-terminal/silo-terminal.css` | `silo-terminal` | Dark theme derived from the VS Code "Silo Terminal" theme |
+| `daisyui/silo-terminal/silo-terminal-light.css` | `silo-terminal-light` | Light theme matching the Silo Terminal palette |
 
-Ghostty themes are in `ghostty/themes/`: `silo-terminal` and `wakelicious`. The VS Code **Silo Terminal** extension source is in `vscode/silo-terminal-theme/`.
+Ghostty themes are in `ghostty/themes/`: `silo-terminal`, `silo-terminal-light`, and `wakelicious`. The VS Code extension source in `vscode/silo-terminal-theme/` provides **Silo Terminal** and **Silo Terminal Light**.
 
 ## Updating themes
 

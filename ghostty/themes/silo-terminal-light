@@ -1,0 +1,33 @@
+# Silo Terminal Light theme for Ghostty
+# Based on the Silo Terminal palette.
+#
+# To use: save as ~/.config/ghostty/themes/silo-terminal-light, then set
+#   theme = silo-terminal-light
+# in your Ghostty config. Or copy the contents below directly into
+# your main Ghostty config file.
+
+background = f4f8f3
+foreground = 18352a
+
+cursor-color = 007f86
+cursor-text = f4f8f3
+
+selection-background = c9e3d7
+selection-foreground = 18352a
+
+palette = 0=#253c30
+palette = 1=#a54836
+palette = 2=#3f772f
+palette = 3=#816600
+palette = 4=#287f8a
+palette = 5=#76558a
+palette = 6=#007f86
+palette = 7=#eaf2eb
+palette = 8=#718b7d
+palette = 9=#bd6048
+palette = 10=#548d41
+palette = 11=#9b8000
+palette = 12=#3397a0
+palette = 13=#8969a0
+palette = 14=#159ba0
+palette = 15=#ffffff
